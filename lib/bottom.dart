@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:recepie_app/account.dart';
 import 'package:recepie_app/challenge.dart';
+import 'package:recepie_app/habits.dart';
 import 'package:recepie_app/home.dart';
 
 class bottom extends StatefulWidget {
@@ -12,41 +13,45 @@ class bottom extends StatefulWidget {
 
 class _bottomState extends State<bottom> {
 
-  int selectedIndex=0;
+  int selectedIndex = 0;
 
-
-  final List<Widget>numftabs=[
+  final List<Widget> numftabs = [
     home(),
+
     Challenge(),
-   AccountScreen(),
-
-
-
+    AccountScreen(),
   ];
 
   void onItemClick(int index){
     setState(() {
-      selectedIndex=index;
+      selectedIndex = index;
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: numftabs[selectedIndex],
-        bottomNavigationBar: BottomNavigationBar(
+
+      // 🔥 FIX HERE
+      body: IndexedStack(
+        index: selectedIndex,
+        children: numftabs,
+      ),
+
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed, // also important
         items: const [
 
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+
           BottomNavigationBarItem(icon: Icon(Icons.category), label: 'Challenges'),
           BottomNavigationBarItem(icon: Icon(Icons.account_box), label: 'Account'),
 
-    // Add more items if you add more screens
-    ],
-    currentIndex: selectedIndex,
-    selectedItemColor: Colors.black,
-    onTap: onItemClick,
-        )
-
+        ],
+        currentIndex: selectedIndex,
+        selectedItemColor: Colors.black,
+        onTap: onItemClick,
+      ),
     );
   }
 }
