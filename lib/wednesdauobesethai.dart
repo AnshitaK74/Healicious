@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class wednesdayddl extends StatefulWidget {
   const wednesdayddl({super.key});
@@ -64,6 +65,24 @@ class _wednesdayddlState extends State<wednesdayddl> {
     "Fats: 7 g",
     "Fibre: 3 g"
   ];
+  Future<void> uploadMondayhData() async {
+    await FirebaseFirestore.instance
+        .collection('obese thai')
+        .doc('wednesday')
+        .set({
+      'breakfast': breakfast,
+      'lunch': lunch,
+      'dinner': dinner,
+    });
+
+    print("Data uploaded to Firestore");
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    uploadMondayhData(); // runs once when screen opens
+  }
 
   bool isFoodItem(String text) {
     return !text.contains(':') && !text.toLowerCase().contains("calories");
@@ -81,7 +100,27 @@ class _wednesdayddlState extends State<wednesdayddl> {
                 color: Colors.green.shade800),
           ),
         ),
-        body: SingleChildScrollView(
+        body: StreamBuilder<DocumentSnapshot>(
+        stream: FirebaseFirestore.instance
+            .collection('obese thai')
+        .doc('thursday') // ✅ corrected
+        .snapshots(),
+    builder: (context, snapshot) {
+
+    if (snapshot.connectionState == ConnectionState.waiting) {
+    return const Center(child: CircularProgressIndicator());
+    }
+
+    if (!snapshot.hasData || !snapshot.data!.exists) {
+    return const Center(child: Text("No data found"));
+    }
+
+    var data = snapshot.data!.data() as Map<String, dynamic>;
+
+    List<dynamic> breakfast = data['breakfast'] ?? [];
+    List<dynamic> lunch = data['lunch'] ?? [];
+    List<dynamic> dinner = data['dinner'] ?? [];
+        return SingleChildScrollView(
             child: Column(children: [
               Padding(
                 padding: EdgeInsets.all(15),
@@ -209,10 +248,20 @@ class _wednesdayddlState extends State<wednesdayddl> {
                                   fontWeight: isFoodItem(dinner[index])
                                       ? FontWeight.bold
                                       : FontWeight.normal,
-                                ))),
-                      );
-                    }),
-              ])
-            ])));
+      ),
+      ),
+      )
+      );
+      }),
+      ],
+      ),
+      ]
+            )
+      );
+
+    }
+        )
+    );
   }
 }
+

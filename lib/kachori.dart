@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Kachori extends StatefulWidget {
   const Kachori({super.key});
@@ -8,6 +9,33 @@ class Kachori extends StatefulWidget {
 }
 
 class _KachoriState extends State<Kachori> {
+  Future<void> uploadSamosaData() async {
+    await FirebaseFirestore.instance
+        .collection('foods42')
+        .doc('kachori')
+        .set({
+      'name': 'kachori',
+      'image': 'assets2/images2/kachori.jpg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '150 kcal',
+        'carbs': '20-25 g',
+        'protein': '3-4 g',
+        'fat': '8-12 g',
+        'fibre': '0.5–1.5 g',
+        'sugar': '1–3 g'
+      },
+
+      'impacts': [
+      "High in Fats: They are deep fried oil which can lead to insulin resistance and slower metabolism",
+      "Disrupts Hormonal Signal: Foods like kachori can disrupt leptin and ghrelin making you crave more food and ignore fullness signals.",
+      "Chronic inflammation: Obesity is linked with low grade inflammation and fried food can worsen this.",
+      "Nutrient Poor: They offer little nutritional value leading to poor satiety",
+      ]
+    });
+
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class WhiteRicePCOS1 extends StatefulWidget {
   const WhiteRicePCOS1({super.key});
@@ -8,6 +9,7 @@ class WhiteRicePCOS1 extends StatefulWidget {
 }
 
 class _WhiteRicePCOS1State extends State<WhiteRicePCOS1> {
+
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

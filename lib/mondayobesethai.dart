@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class mondaydthaid extends StatefulWidget {
   const mondaydthaid({super.key});
@@ -65,6 +66,7 @@ class _mondaydthaidState extends State<mondaydthaid> {
     "Fibre: 2 g"
   ];
 
+
   bool isFoodItem(String text) {
     return !text.contains(':') && !text.toLowerCase().contains("calories");
   }
@@ -90,7 +92,27 @@ class _mondaydthaidState extends State<mondaydthaid> {
                 color: Colors.green.shade800),
           ),
         ),
-        body: SingleChildScrollView(
+        body: StreamBuilder<DocumentSnapshot>(
+        stream: FirebaseFirestore.instance
+            .collection('obese thai')
+        .doc('monday') // ✅ FIXED
+        .snapshots(),
+    builder: (context, snapshot) {
+    if (snapshot.connectionState == ConnectionState.waiting) {
+    return const Center(child: CircularProgressIndicator());
+    }
+
+    if (!snapshot.hasData || !snapshot.data!.exists) {
+    return const Center(child: Text("No data found"));
+    }
+
+    var data = snapshot.data!.data() as Map<String, dynamic>;
+
+    List<dynamic> breakfast = data['breakfast'] ?? [];
+    List<dynamic> lunch = data['lunch'] ?? [];
+    List<dynamic> dinner = data['dinner'] ?? [];
+
+    return SingleChildScrollView(
             child: Column(children: [
               // BREAKFAST
               Padding(
@@ -233,8 +255,17 @@ class _mondaydthaidState extends State<mondaydthaid> {
                                 ? FontWeight.bold
                                 : FontWeight.normal),
                       ),
+
                     );
+
                   }),
-            ])));
+            ],
+            ),
+
+
+    );
+    }
+        )
+    );
   }
 }

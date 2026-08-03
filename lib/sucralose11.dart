@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class SucraloseInfo111 extends StatefulWidget {
   const SucraloseInfo111({super.key});
@@ -8,6 +9,30 @@ class SucraloseInfo111 extends StatefulWidget {
 }
 
 class _SucraloseInfo111State extends State<SucraloseInfo111> {
+  Future<void> sucraloseData() async {
+    await FirebaseFirestore.instance
+        .collection('indiasucralose')
+        .doc('sucralose')
+        .set({
+      'name': 'Sucralose',
+      'image': 'assets20/images20/sweet3.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '0 kcal',
+        "sugar": "0g",
+        "sodium":"0mg",
+        'Fat': '0 g'
+      },
+
+      'impacts': [
+        "May Reduce Beneficial Gut Bacteria: Sucralose can lower levels of healthy gut microbiota with regular intake.",
+        "Heat Instability: When used in baking, sucralose may break down and form potentially harmful compounds.",
+        "Insulin Response Confusion: Like other non-nutritive sweeteners, it may disrupt glucose-insulin signaling in some people.",
+        "Metabolic Effects: Some studies link long-term use with impaired glucose tolerance and metabolic disruption."
+      ]
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

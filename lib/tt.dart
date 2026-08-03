@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class tt extends StatefulWidget {
   const tt({super.key});
@@ -8,6 +9,24 @@ class tt extends StatefulWidget {
 }
 
 class _ttState extends State<tt> {
+  Future<void> uploadTsukemonoData() async {
+    await FirebaseFirestore.instance
+        .collection('sodium')     // keep consistent across all items
+        .doc('tsukemono')         // unique ID
+        .set({
+      "name": "Tsukemono",
+      "image": "assets5/images5/tt.jpg",
+      "nutrients": [
+        {"name": "Calorie", "value": "10–25 kcal"},
+        {"name": "Carbohydrates", "value": "2–5 g"},
+        {"name": "Fat", "value": "<1 g"},
+        {"name": "Fiber", "value": "1–2 g"},
+        {"name": "Sugar", "value": "1–2 g"},
+        {"name": "Protein", "value": "<1 g"}
+      ],
+      "impacts": impacts,
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts=[

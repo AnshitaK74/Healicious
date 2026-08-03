@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class todMunGoong extends StatefulWidget {
   const todMunGoong({super.key});
@@ -8,6 +9,36 @@ class todMunGoong extends StatefulWidget {
 }
 
 class _todMunGoongState extends State<todMunGoong> {
+
+  Future<void> uploadtodData() async {
+    await FirebaseFirestore.instance
+        .collection('food62')
+        .doc('tod mun goong')
+        .set({
+      'name': 'tod mun goong',
+      'image': 'assets6/images6/hot.jpg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '90-120 kcal',
+        'carbohydrates':'10-12 g' ,
+        'protein': '6-8 g',
+        'fibre': '0.5-1 g',
+        'fat': '6-8 g',
+
+
+      },
+
+      'impacts': [
+    "High in unhealthy fats: Deep-frying increases trans fats, which can worsen inflammation in PCOS.",
+    "High in refined carbs: The batter is often made with refined flour, which can spike blood sugar levels.",
+    "High in calories: Fried shrimp cakes are calorie-dense and can contribute to weight gain and worsen insulin resistance.",
+    "Low in fiber: These shrimp cakes are low in fiber, which is important for blood sugar regulation.",
+    "Increased insulin resistance: Consuming fried foods can worsen insulin sensitivity, a common issue in PCOS."
+    ]
+    });
+
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

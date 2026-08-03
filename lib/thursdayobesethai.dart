@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class thursdayddl extends StatefulWidget {
   const thursdayddl({super.key});
@@ -65,6 +66,25 @@ class _thursdayddlState extends State<thursdayddl> {
     "Fibre: 3 g"
   ];
 
+  // Future<void> uploadMondayaData() async {
+  //   await FirebaseFirestore.instance
+  //       .collection('obese thai')
+  //       .doc('wednesday')
+  //       .set({
+  //     'breakfast': breakfast,
+  //     'lunch': lunch,
+  //     'dinner': dinner,
+  //   });
+  //
+  //   print("Data uploaded to Firestore");
+  // }
+  //
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   uploadMondayaData(); // runs once when screen opens
+  // }
+
   bool isFoodItem(String text) {
     return !text.contains(':') && !text.toLowerCase().contains("calories");
   }
@@ -90,158 +110,181 @@ class _thursdayddlState extends State<thursdayddl> {
               color: Colors.green.shade800),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // BREAKFAST
-            Padding(
-              padding: EdgeInsets.all(padding),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'BREAKFAST',
-                  style: TextStyle(
-                      fontSize: fontSizeTitle,
-                      fontWeight: FontWeight.normal,
-                      color: Colors.green.shade800),
-                ),
-              ),
-            ),
-            Card(
-              elevation: 4,
-              shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  'assets20/images20/b.jpeg',
-                  height: imageHeight,
-                  width: imageWidth,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: breakfast.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(
-                      breakfast[index],
-                      style: TextStyle(
-                        fontSize: fontSizeText,
-                        color: isFoodItem(breakfast[index])
-                            ? Colors.green.shade700
-                            : Colors.black,
-                        fontWeight: isFoodItem(breakfast[index])
-                            ? FontWeight.bold
-                            : FontWeight.normal,
-                      ),
-                    ),
-                  );
-                }),
+      body: StreamBuilder<DocumentSnapshot>(
+        stream: FirebaseFirestore.instance
+            .collection('obese thai')
+        .doc('thursday') // ✅ corrected
+        .snapshots(),
+    builder: (context, snapshot) {
 
-            // LUNCH
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Transform.translate(
-                offset: Offset(padding, 0),
-                child: Text(
-                  'LUNCH',
-                  style: TextStyle(
-                      fontSize: fontSizeTitle,
-                      fontWeight: FontWeight.normal,
-                      color: Colors.green.shade800),
-                ),
-              ),
-            ),
-            Card(
-              elevation: 4,
-              shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  'assets20/images20/g.jpeg',
-                  height: imageHeight,
-                  width: imageWidth,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: lunch.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(
-                      lunch[index],
-                      style: TextStyle(
-                        fontSize: fontSizeText,
-                        color: isFoodItem(lunch[index])
-                            ? Colors.green.shade700
-                            : Colors.black,
-                        fontWeight: isFoodItem(lunch[index])
-                            ? FontWeight.bold
-                            : FontWeight.normal,
-                      ),
-                    ),
-                  );
-                }),
+    if (snapshot.connectionState == ConnectionState.waiting) {
+    return const Center(child: CircularProgressIndicator());
+    }
 
-            // DINNER
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Transform.translate(
-                offset: Offset(padding, 0),
-                child: Text(
-                  'DINNER',
-                  style: TextStyle(
-                      fontSize: fontSizeTitle,
-                      fontWeight: FontWeight.normal,
-                      color: Colors.green.shade800),
-                ),
-              ),
-            ),
-            Card(
-              elevation: 4,
-              shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  'assets11/images11/c.jpeg',
-                  height: imageHeight,
-                  width: imageWidth,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: dinner.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(
-                      dinner[index],
-                      style: TextStyle(
-                        fontSize: fontSizeText,
-                        color: isFoodItem(dinner[index])
-                            ? Colors.green.shade700
-                            : Colors.black,
-                        fontWeight: isFoodItem(dinner[index])
-                            ? FontWeight.bold
-                            : FontWeight.normal,
-                      ),
-                    ),
-                  );
-                }),
-          ],
-        ),
-      ),
+    if (!snapshot.hasData || !snapshot.data!.exists) {
+    return const Center(child: Text("No data found"));
+    }
+
+    var data = snapshot.data!.data() as Map<String, dynamic>;
+
+    List<dynamic> breakfast = data['breakfast'] ?? [];
+    List<dynamic> lunch = data['lunch'] ?? [];
+    List<dynamic> dinner = data['dinner'] ?? [];
+    return SingleChildScrollView(
+    child: Column(
+    children: [
+    // BREAKFAST
+    Padding(
+    padding: EdgeInsets.all(padding),
+    child: Align(
+    alignment: Alignment.centerLeft,
+    child: Text(
+    'BREAKFAST',
+    style: TextStyle(
+    fontSize: fontSizeTitle,
+    fontWeight: FontWeight.normal,
+    color: Colors.green.shade800),
+    ),
+    ),
+    ),
+    Card(
+    elevation: 4,
+    shape:
+    RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    child: ClipRRect(
+    borderRadius: BorderRadius.circular(10),
+    child: Image.asset(
+    'assets20/images20/b.jpeg',
+    height: imageHeight,
+    width: imageWidth,
+    fit: BoxFit.cover,
+    ),
+    ),
+    ),
+    ListView.builder(
+    shrinkWrap: true,
+    physics: NeverScrollableScrollPhysics(),
+    itemCount: breakfast.length,
+    itemBuilder: (context, index) {
+    return ListTile(
+    title: Text(
+    breakfast[index],
+    style: TextStyle(
+    fontSize: fontSizeText,
+    color: isFoodItem(breakfast[index])
+    ? Colors.green.shade700
+        : Colors.black,
+    fontWeight: isFoodItem(breakfast[index])
+    ? FontWeight.bold
+        : FontWeight.normal,
+    ),
+    ),
+    );
+    }),
+
+    // LUNCH
+    Align(
+    alignment: Alignment.centerLeft,
+    child: Transform.translate(
+    offset: Offset(padding, 0),
+    child: Text(
+    'LUNCH',
+    style: TextStyle(
+    fontSize: fontSizeTitle,
+    fontWeight: FontWeight.normal,
+    color: Colors.green.shade800),
+    ),
+    ),
+    ),
+    Card(
+    elevation: 4,
+    shape:
+    RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    child: ClipRRect(
+    borderRadius: BorderRadius.circular(10),
+    child: Image.asset(
+    'assets20/images20/g.jpeg',
+    height: imageHeight,
+    width: imageWidth,
+    fit: BoxFit.cover,
+    ),
+    ),
+    ),
+    ListView.builder(
+    shrinkWrap: true,
+    physics: NeverScrollableScrollPhysics(),
+    itemCount: lunch.length,
+    itemBuilder: (context, index) {
+    return ListTile(
+    title: Text(
+    lunch[index],
+    style: TextStyle(
+    fontSize: fontSizeText,
+    color: isFoodItem(lunch[index])
+    ? Colors.green.shade700
+        : Colors.black,
+    fontWeight: isFoodItem(lunch[index])
+    ? FontWeight.bold
+        : FontWeight.normal,
+    ),
+    ),
+    );
+    }),
+
+    // DINNER
+    Align(
+    alignment: Alignment.centerLeft,
+    child: Transform.translate(
+    offset: Offset(padding, 0),
+    child: Text(
+    'DINNER',
+    style: TextStyle(
+    fontSize: fontSizeTitle,
+    fontWeight: FontWeight.normal,
+    color: Colors.green.shade800),
+    ),
+    ),
+    ),
+    Card(
+    elevation: 4,
+    shape:
+    RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    child: ClipRRect(
+    borderRadius: BorderRadius.circular(10),
+    child: Image.asset(
+    'assets11/images11/c.jpeg',
+    height: imageHeight,
+    width: imageWidth,
+    fit: BoxFit.cover,
+    ),
+    ),
+    ),
+    ListView.builder(
+    shrinkWrap: true,
+    physics: NeverScrollableScrollPhysics(),
+    itemCount: dinner.length,
+    itemBuilder: (context, index) {
+    return ListTile(
+    title: Text(
+    dinner[index],
+    style: TextStyle(
+    fontSize: fontSizeText,
+    color: isFoodItem(dinner[index])
+    ? Colors.green.shade700
+        : Colors.black,
+    fontWeight: isFoodItem(dinner[index])
+    ? FontWeight.bold
+        : FontWeight.normal,
+    ),
+    ),
+    );
+    }),
+    ],
+    ),
+    );
+
+    }
+      )
     );
   }
 }

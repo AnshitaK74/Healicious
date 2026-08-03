@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 class Oliang extends StatefulWidget {
   const Oliang({super.key});
 
@@ -8,6 +9,37 @@ class Oliang extends StatefulWidget {
 }
 
 class _OliangState extends State<Oliang> {
+  Future<void> uploadolingData() async {
+    await FirebaseFirestore.instance
+        .collection('food72')
+        .doc('cha yen')
+        .set({
+      'name': 'cha yen',
+      'image': 'assets20/images20/chayen.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '100-150 kcal',
+        'carbohydrates': '20-30 g',
+        'protein': '0-1 g',
+        'fibre': '0-1 g',
+        'fat': '3-5 g',
+
+
+
+      },
+
+      'impacts': [
+    "High in sugar: Oliang is made with a lot of sugar and condensed milk, leading to insulin spikes, which can worsen PCOS symptoms.",
+    "High in calories: The added sugar and condensed milk contribute to its calorie density, which can lead to weight gain, a common concern in PCOS.",
+    "May disrupt hormonal balance: Excessive sugar and caffeine intake can disrupt the hormonal balance, making it harder to manage PCOS.",
+    "Increases insulin resistance: Frequent consumption of sugary drinks like Oliang can worsen insulin resistance, a key issue in PCOS."
+    ]
+
+    });
+  }
+
+
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class cracker extends StatefulWidget {
   const cracker({super.key});
@@ -8,6 +9,24 @@ class cracker extends StatefulWidget {
 }
 
 class _crackerState extends State<cracker> {
+
+
+
+  Future<void> uploadCrackerData() async {
+    await FirebaseFirestore.instance.collection('highgi2').doc('rice_cracker').set({
+      "name": "Rice Cracker",
+      "image": "assets5/images5/rice.jpeg",
+      "nutrients": [
+        {"name": "Calorie", "value": "35-40 kcal"},
+        {"name": "Carbohydrates", "value": "7-8 g"},
+        {"name": "Fat", "value": "14–18 g"},
+        {"name": "Fiber", "value": "0.1-0.3 g"},
+        {"name": "Sugar", "value": "0.1-1 g"},
+        {"name": "Protein", "value": "0.5 g"}
+      ],
+      "impacts": impacts,
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

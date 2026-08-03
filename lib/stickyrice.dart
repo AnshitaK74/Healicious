@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class thaistickyrice extends StatefulWidget {
   const thaistickyrice({super.key});
@@ -8,6 +9,38 @@ class thaistickyrice extends StatefulWidget {
 }
 
 class _thaistickyriceState extends State<thaistickyrice> {
+
+  Future<void> uploadpadthaiData() async {
+    await FirebaseFirestore.instance
+        .collection('foods54')
+        .doc('thai sticky rice')
+        .set({
+      'name': 'thai sticky rice',
+      'image': 'assets6/images6/thai.jpg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '350-450 kcal',
+        'carbohydrates':'65-80 g' ,
+        'protein': '4-6 g',
+        'fibre': '2-3 g',
+        'fat': '8-12 g',
+
+
+      },
+
+      'impacts': [
+    "Very high in sugar: Sweetened sticky rice and ripe mango spike insulin levels, worsening insulin resistance in PCOS.",
+    "Low fiber: Both sticky rice and mango have minimal fiber, leading to rapid glucose absorption.",
+    "High glycemic index: Sticky rice causes quick blood sugar surges.",
+    "High in calories: A single serving is calorie-dense and may contribute to weight gain if consumed often.",
+    "Lacks protein: Imbalanced macronutrient ratio can increase cravings and reduce satiety.",
+    "Contains coconut milk: Adds saturated fat which may increase inflammation, a concern for PCOS."
+
+      ]
+    });
+
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

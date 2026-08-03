@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:recepie_app/gaitod.dart';
 import 'package:recepie_app/mama.dart';
 import 'package:recepie_app/pohthai.dart';
@@ -12,6 +13,44 @@ class highgithai22222 extends StatefulWidget {
 }
 
 class _highgithai22222State extends State<highgithai22222> {
+  Future<void> addtransfatthai() async {
+    try {
+      final ref = FirebaseFirestore.instance.collection('thai_transfat');
+
+      await ref.doc('poh pia tod').set({
+        "image": "assets20/images20/gai.jpeg",
+        "name":"Poh Pia Tod",
+        "createdAt": FieldValue.serverTimestamp(),
+      });
+
+      await ref.doc('Gia Tod').set({
+        "image": "assets20/images20/gai.jpeg",
+        "name": "Gia Tod",
+        "createdAt": FieldValue.serverTimestamp(),
+      });
+
+      await ref.doc('Mama Noodles').set({
+        "image": "assets20/images20/noodles.jpeg",
+        "name": "Mama Noodles",
+        "createdAt": FieldValue.serverTimestamp(),
+      });
+
+      await ref.doc('Wafers').set({
+        "image": "assets20/images20/wafers.jpeg",
+        "name": "Wafers",
+        "createdAt": FieldValue.serverTimestamp(),
+      });
+
+      print("All cuisines added successfully");
+    } catch (e) {
+      print("Error adding cuisine: $e");
+    }
+  }
+
+  void initState() {
+    super.initState();
+    Future.microtask(() => addtransfatthai());
+  }
   @override
   Widget build(BuildContext context) {
     // 📱 Screen dimensions
@@ -71,21 +110,28 @@ class _highgithai22222State extends State<highgithai22222> {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) => pohpihatod()));
                       },
-                      child: Card(
-                        elevation: 4,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                          child: Image.asset(
-                            'assets20/images20/poh.jpeg',
-                            height: imageHeight,
-                            width: imageWidth,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
+        child: StreamBuilder<DocumentSnapshot>(
+        stream: FirebaseFirestore.instance.collection('thai_transfat').doc('Poh Pia Tod').snapshots(),
+    builder: (context, snapshot) {
+      final data = snapshot.data?.data() as Map<String, dynamic>?;
+      final imagePath = data?['image'] ?? 'assets20/images20/gai.jpeg';
+      return Card(
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(cardRadius),
+          child: Image.asset(
+            'assets20/images20/gai.jpeg',
+            height: imageHeight,
+            width: imageWidth,
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+    }
+        )
                     ),
                     SizedBox(height: screenHeight * 0.01),
                     Text(
@@ -104,21 +150,28 @@ class _highgithai22222State extends State<highgithai22222> {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) => thaigo()));
                       },
-                      child: Card(
-                        elevation: 4,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                          child: Image.asset(
-                            'assets20/images20/gai.jpeg',
-                            height: imageHeight,
-                            width: imageWidth,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
+    child: StreamBuilder<DocumentSnapshot>(
+    stream: FirebaseFirestore.instance.collection('thai_transfat').doc('Gai Tod').snapshots(),
+    builder: (context, snapshot) {
+      final data = snapshot.data?.data() as Map<String, dynamic>?;
+      final imagePath = data?['image'] ?? 'assets20/images20/gai.jpeg';
+      return Card(
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(cardRadius),
+          child: Image.asset(
+            'assets20/images20/gai.jpeg',
+            height: imageHeight,
+            width: imageWidth,
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+    }
+    )
                     ),
                     SizedBox(height: screenHeight * 0.01),
                     Text(
@@ -145,21 +198,28 @@ class _highgithai22222State extends State<highgithai22222> {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) => mamanoodles()));
                       },
-                      child: Card(
-                        elevation: 4,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                          child: Image.asset(
-                            'assets20/images20/noodles.jpeg',
-                            height: imageHeight,
-                            width: imageWidth,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
+        child: StreamBuilder<DocumentSnapshot>(
+        stream: FirebaseFirestore.instance.collection('thai_transfat').doc('Mama Noodles').snapshots(),
+    builder: (context, snapshot) {
+      final data = snapshot.data?.data() as Map<String, dynamic>?;
+      final imagePath = data?['image'] ?? 'assets20/images20/noodles.jpeg';
+      return Card(
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(cardRadius),
+          child: Image.asset(
+            'assets20/images20/noodles.jpeg',
+            height: imageHeight,
+            width: imageWidth,
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+    }
+    )
                     ),
                     SizedBox(height: screenHeight * 0.01),
                     Text(
@@ -178,21 +238,32 @@ class _highgithai22222State extends State<highgithai22222> {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) => thaiwafers()));
                       },
-                      child: Card(
-                        elevation: 4,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                          child: Image.asset(
-                            'assets20/images20/wafers.jpeg',
-                            height: imageHeight,
-                            width: imageWidth,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
+    child: StreamBuilder<DocumentSnapshot>(
+    stream: FirebaseFirestore.instance.collection('thai_transfat').doc('Wafers').snapshots(),
+    builder: (context, snapshot) {
+      final data = snapshot.data?.data() as Map<String, dynamic>?;
+      final imagePath = data?['image'] ?? 'assets20/images20/wafers.jpeg';
+      return
+      Card(
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(cardRadius),
+          child: Image.asset(
+            'assets20/images20/wafers.jpeg',
+            height: imageHeight,
+            width: imageWidth,
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+
+    }
+    )
+
+
                     ),
                     SizedBox(height: screenHeight * 0.01),
                     Text(

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 
 class TuesdayObese extends StatefulWidget {
   const TuesdayObese({super.key});
@@ -62,6 +64,19 @@ class _TuesdayObeseState extends State<TuesdayObese> {
     "Fat:4–6 g",
     "Fiber:6–8 g",
   ];
+
+  Future<void> uploadMondayData() async {
+    await FirebaseFirestore.instance
+        .collection('tuesday_indian')
+        .doc('tuesday')
+        .set({
+      'breakfast': breakfast,
+      'lunch': lunch,
+      'dinner': dinner,
+    });
+
+    print("Data uploaded to Firestore");
+  }
 
   bool isFoodItem(String text) {
     return !text.contains(':') &&

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class dora extends StatefulWidget {
   const dora({super.key});
@@ -8,6 +9,25 @@ class dora extends StatefulWidget {
 }
 
 class _doraState extends State<dora> {
+  Future<void> uploadDorayakiData() async {
+    await FirebaseFirestore.instance
+        .collection('sugar')   // same collection as tofu (keep consistent)
+        .doc('dorayaki')        // unique document id
+        .set({
+      "name": "Dorayaki",
+      "image": "assets5/images5/dora.jpeg",
+      "nutrients": [
+        {"name": "Calorie", "value": "220–270 kcal"},
+        {"name": "Carbohydrates", "value": "40–50 g"},
+        {"name": "Fat", "value": "5–8 g"},
+        {"name": "Fiber", "value": "<1 g"},
+        {"name": "Sugar", "value": "20–25 g"},
+        {"name": "Protein", "value": "4–6 g"}
+      ],
+      "impacts": impacts,
+    });
+  }
+
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

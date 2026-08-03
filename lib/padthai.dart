@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class padthai extends StatefulWidget {
   const padthai({super.key});
@@ -8,6 +9,35 @@ class padthai extends StatefulWidget {
 }
 
 class _padthaiState extends State<padthai> {
+
+  Future<void> uploadpadthaiData() async {
+    await FirebaseFirestore.instance
+        .collection('foods51')
+        .doc('pad thai')
+        .set({
+      'name': 'pad thai',
+      'image': 'assets6/images6/ola.jpg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '400-600 kcal',
+        'carbohydrates':'50-65 g' ,
+        'protein': '12-18 g',
+        'fibre': '2-4 g',
+        'fat': '15-25 g',
+
+
+      },
+
+      'impacts': [
+    "High in refined carbs: Made with rice noodles which have a high glycemic index, spiking blood sugar.",
+    "Often loaded with sugar and sauces: Tamarind and sweet sauces add extra sugars, not ideal for PCOS.",
+    "High in fat and calories: Stir-fried in oil, sometimes with peanuts and fried tofu, leading to excess calorie intake.",
+    "Low in fiber: Not enough fiber to slow down digestion or aid in hormone balance.",
+    ]
+    });
+
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

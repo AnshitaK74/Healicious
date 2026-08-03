@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class k extends StatefulWidget {
   const k({super.key});
@@ -8,6 +9,21 @@ class k extends StatefulWidget {
 }
 
 class _kState extends State<k> {
+  Future<void> uploadKorokkeData() async {
+    await FirebaseFirestore.instance.collection('deep fried').doc('korokke').set({
+      "name": "Korokke",
+      "image": "assets5/images5/k.jpeg",
+      "nutrients": [
+        {"name": "Calorie", "value": "180–250 kcal"},
+        {"name": "Carbohydrates", "value": "20–30 g"},
+        {"name": "Fat", "value": "10–15 g"},
+        {"name": "Fiber", "value": "1–2 g"},
+        {"name": "Sodium", "value": "300–500 mg"},
+        {"name": "Protein", "value": "4–6 g"}
+      ],
+      "impacts": impacts,
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

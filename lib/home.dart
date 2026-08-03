@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import'package:cloud_firestore/cloud_firestore.dart';
 import 'package:recepie_app/japnease.dart';
 import 'package:recepie_app/japnease4.dart';
 import 'package:recepie_app/japnease5.dart';
@@ -15,10 +17,18 @@ class home extends StatefulWidget {
 }
 
 class _homeState extends State<home> {
-  @override
+
+
+
   Widget build(BuildContext context) {
-    final w = MediaQuery.of(context).size.width;
-    final h = MediaQuery.of(context).size.height;
+    final w = MediaQuery
+        .of(context)
+        .size
+        .width;
+    final h = MediaQuery
+        .of(context)
+        .size
+        .height;
 
     return Scaffold(
         appBar: AppBar(
@@ -123,11 +133,12 @@ class _homeState extends State<home> {
                               Column(
                                 children: [
                                   InkWell(
-                                    onTap: () {
+                                    onTap: () async {
                                       Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                              builder: (context) => japnese2()));
+                                              builder: (context) =>
+                                                  japnease2()));
                                     },
                                     child: Card(
                                         elevation: 4,
@@ -138,7 +149,7 @@ class _homeState extends State<home> {
                                           borderRadius:
                                           BorderRadius.circular(w * 0.025),
                                           child: Image.asset(
-                                            'assets/images/sushi.jpeg',
+                                            "assets/images/sushi.jpeg",
                                             fit: BoxFit.cover,
                                             height: h * 0.25,
                                             width: w * 0.4,
@@ -155,11 +166,12 @@ class _homeState extends State<home> {
                               Column(
                                 children: [
                                   InkWell(
-                                    onTap: () {
+                                    onTap: () async {
                                       Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                              builder: (context) => japnease()));
+                                              builder: (context) =>
+                                                  japnease()));
                                     },
                                     child: Card(
                                       elevation: 4,
@@ -197,7 +209,7 @@ class _homeState extends State<home> {
                           Column(
                             children: [
                               InkWell(
-                                onTap: () {
+                                onTap: () async {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
@@ -228,7 +240,7 @@ class _homeState extends State<home> {
                           Column(
                             children: [
                               InkWell(
-                                onTap: () {
+                                onTap: () async {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
@@ -259,82 +271,90 @@ class _homeState extends State<home> {
                           )
                         ],
                       )),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.all(w * 0.025),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Column(
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => japnease5()));
-                                  },
-                                  child: Card(
-                                      elevation: 4,
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                          BorderRadius.circular(w * 0.025)),
-                                      child: ClipRRect(
-                                        borderRadius:
-                                        BorderRadius.circular(w * 0.025),
-                                        child: Image.asset(
-                                          'assets/images/img_23.png',
-                                          fit: BoxFit.cover,
-                                          height: h * 0.25,
-                                          width: w * 0.4,
-                                        ),
-                                      )),
-                                ),
-                                Text('Mexican',
-                                    style: TextStyle(
-                                        fontSize: w * 0.045,
-                                        color: Colors.green.shade800)),
-                              ],
-                            ),
-                            Column(
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => japnease6()));
-                                  },
-                                  child: Card(
-                                    elevation: 4,
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                        BorderRadius.circular(w * 0.025)),
-                                    child: ClipRRect(
-                                      borderRadius:
-                                      BorderRadius.circular(w * 0.025),
-                                      child: Image.asset(
-                                        'assets/images/img_15.png',
-                                        fit: BoxFit.cover,
-                                        height: h * 0.25,
-                                        width: w * 0.4,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Text('Italian',
-                                    style: TextStyle(
-                                        fontSize: w * 0.045,
-                                        color: Colors.green.shade800)),
-                              ],
-                            )
-                          ],
-                        ),
-                      ],
-                    ),
-                  )
-                ])));
+                  // Container(
+                  //     width: double.infinity,
+                  //     padding: EdgeInsets.all(w * 0.025),
+                  //     child: Column(
+                  //       children: [
+                  //         Row(
+                  //           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  //           children: [
+                  //             Column(
+                  //               children: [
+                  //                 InkWell(
+                  //                   onTap: () async {
+                  //                     Navigator.push(
+                  //                         context,
+                  //                         MaterialPageRoute(
+                  //                             builder: (context) =>
+                  //                                 japnease5()));
+                  //                   },
+                  //                   child: Card(
+                  //                       elevation: 4,
+                  //                       shape: RoundedRectangleBorder(
+                  //                           borderRadius:
+                  //                           BorderRadius.circular(w * 0.025)),
+                  //                       child: ClipRRect(
+                  //                         borderRadius:
+                  //                         BorderRadius.circular(w * 0.025),
+                  //                         child: Image.asset(
+                  //                           'assets/images/img_23.png',
+                  //                           fit: BoxFit.cover,
+                  //                           height: h * 0.25,
+                  //                           width: w * 0.4,
+                  //                         ),
+                  //                       )),
+                  //                 ),
+                  //                 Text('Mexican',
+                  //                     style: TextStyle(
+                  //                         fontSize: w * 0.045,
+                  //                         color: Colors.green.shade800)),
+                  //               ],
+                  //             ),
+                  //             Column(
+                  //               children: [
+                  //                 InkWell(
+                  //                   onTap: () async {
+                  //                     Navigator.push(
+                  //                         context,
+                  //                         MaterialPageRoute(
+                  //                             builder: (context) =>
+                  //                                 japnease6()));
+                  //                   },
+                  //                   child: Card(
+                  //                     elevation: 4,
+                  //                     shape: RoundedRectangleBorder(
+                  //                         borderRadius:
+                  //                         BorderRadius.circular(w * 0.025)),
+                  //                     child: ClipRRect(
+                  //                       borderRadius:
+                  //                       BorderRadius.circular(w * 0.025),
+                  //                       child: Image.asset(
+                  //                         'assets/images/img_15.png',
+                  //                         fit: BoxFit.cover,
+                  //                         height: h * 0.25,
+                  //                         width: w * 0.4,
+                  //                       ),
+                  //                     ),
+                  //                   ),
+                  //                 ),
+                  //                 Text('Italian',
+                  //                     style: TextStyle(
+                  //                         fontSize: w * 0.045,
+                  //                         color: Colors.green.shade800)),
+                  //               ],
+                  //             )
+                  //           ],
+                  //         ),
+                  //       ],
+                  //     )
+                  // )
+                ]
+            )
+        )
+    );
   }
 }
+
+
+

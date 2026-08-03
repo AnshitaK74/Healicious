@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class tuesdaydthaid extends StatefulWidget {
   const tuesdaydthaid({super.key});
@@ -64,6 +65,24 @@ class _tuesdaydthaidState extends State<tuesdaydthaid> {
     "Fats: 4 g",
     "Fibre: 2 g"
   ];
+  Future<void> uploadMondayitData() async {
+    await FirebaseFirestore.instance
+        .collection('obese thai')
+        .doc('tuesday')
+        .set({
+      'breakfast': breakfast,
+      'lunch': lunch,
+      'dinner': dinner,
+    });
+
+    print("Data uploaded to Firestore");
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    uploadMondayitData(); // runs once when screen opens
+  }
 
   bool isFoodItem(String text) {
     return !text.contains(':') && !text.toLowerCase().contains("calories");
@@ -90,7 +109,27 @@ class _tuesdaydthaidState extends State<tuesdaydthaid> {
               color: Colors.green.shade800),
         ),
       ),
-      body: SingleChildScrollView(
+      body:   StreamBuilder<DocumentSnapshot>(
+        stream: FirebaseFirestore.instance
+            .collection('obese thai')
+        .doc('tuesday') // ✅ corrected
+        .snapshots(),
+    builder: (context, snapshot) {
+
+    if (snapshot.connectionState == ConnectionState.waiting) {
+    return const Center(child: CircularProgressIndicator());
+    }
+
+    if (!snapshot.hasData || !snapshot.data!.exists) {
+    return const Center(child: Text("No data found"));
+    }
+
+    var data = snapshot.data!.data() as Map<String, dynamic>;
+
+    List<dynamic> breakfast = data['breakfast'] ?? [];
+    List<dynamic> lunch = data['lunch'] ?? [];
+    List<dynamic> dinner = data['dinner'] ?? [];
+return SingleChildScrollView(
         child: Column(
           children: [
             // BREAKFAST
@@ -235,13 +274,18 @@ class _tuesdaydthaidState extends State<tuesdaydthaid> {
                         fontWeight: isFoodItem(dinner[index])
                             ? FontWeight.bold
                             : FontWeight.normal,
-                      ),
-                    ),
-                  );
-                }),
-          ],
-        ),
-      ),
+    ),
+    ),
+    );
+
+    }),
+    ],
+    ),
+
+
+    );
+    }
+    )
     );
   }
 }

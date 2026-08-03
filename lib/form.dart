@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:recepie_app/recepiefeed.dart';
+import 'model.dart'; // <-- Hive model for Recipe
 
 class Formm extends StatefulWidget {
   const Formm({super.key});
@@ -21,6 +23,19 @@ class _FormmState extends State<Formm> {
   void _submit() async {
     if (_formKey.currentState!.validate()) {
       try {
+        // 1️⃣ Save locally in Hive
+        var recipeBox = await Hive.openBox<Recipe>('recipes');
+        var newRecipe = Recipe(
+          name: recepienameController.text,
+          ingredients: ingredientsController.text,
+          steps: stepsController.text,
+          cuisine: cuisineController.text,
+          tag: tagController.text,
+        );
+
+        await recipeBox.add(newRecipe);
+
+        // 2️⃣ Save online in Firestore
         await FirebaseFirestore.instance.collection('recepiename').add({
           'recepiename': recepienameController.text,
           'ingredients': ingredientsController.text,
@@ -30,10 +45,15 @@ class _FormmState extends State<Formm> {
           'timestamp': FieldValue.serverTimestamp(),
         });
 
+        // Mark Hive object as synced
+        newRecipe.isSynced = true;
+        await newRecipe.save();
+
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Submitted successfully')),
         );
 
+        // Clear fields
         recepienameController.clear();
         ingredientsController.clear();
         stepsController.clear();
@@ -52,12 +72,40 @@ class _FormmState extends State<Formm> {
     }
   }
 
+  Widget _buildInputField({
+    required TextEditingController controller,
+    required String label,
+    required String hint,
+    int maxLines = 1,
+    required double fontSize,
+    String? Function(String?)? validator,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: TextFormField(
+        controller: controller,
+        maxLines: maxLines,
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: hint,
+          filled: true,
+          fillColor: Colors.green.shade50,
+          labelStyle: TextStyle(fontSize: fontSize),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+          focusedBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.green.shade700, width: 2)),
+        ),
+        style: TextStyle(fontSize: fontSize),
+        validator: validator,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    // Responsive sizes
     final double padding = width * 0.05;
     final double fontTitle = width * 0.07;
     final double fontLabel = width * 0.045;
@@ -93,11 +141,10 @@ class _FormmState extends State<Formm> {
                 ),
               ),
               SizedBox(height: height * 0.03),
-
               Center(
                 child: GestureDetector(
                   onTap: () {
-                    // Image picker can be implemented later
+                    // Image picker can be added later
                   },
                   child: CircleAvatar(
                     radius: avatarRadius,
@@ -108,7 +155,6 @@ class _FormmState extends State<Formm> {
                 ),
               ),
               SizedBox(height: height * 0.03),
-
               _buildInputField(
                   controller: recepienameController,
                   label: "Recipe Name",
@@ -120,6 +166,7 @@ class _FormmState extends State<Formm> {
                     }
                     return null;
                   }),
+              SizedBox(height: height * 0.03),
               _buildInputField(
                   controller: ingredientsController,
                   label: "Ingredients",
@@ -132,42 +179,50 @@ class _FormmState extends State<Formm> {
                     }
                     return null;
                   }),
+              SizedBox(height: height * 0.03),
+
               _buildInputField(
-                  controller: stepsController,
-                  label: "Steps",
-                  hint: "Describe preparation steps",
+                  controller: ingredientsController,
+                  label: "steps",
+                  hint: "Enter steps",
+
                   fontSize: fontInput,
-                  maxLines: 3,
+                  maxLines: 2,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return "Steps are required";
+                      return "steps are required";
                     }
                     return null;
                   }),
+              SizedBox(height: height * 0.03),
               _buildInputField(
-                  controller: cuisineController,
-                  label: "Cuisine",
-                  hint: "e.g. Indian, Chinese",
+                  controller: ingredientsController,
+                  label: "cuisine tag",
+                  hint: "Enter tye of cuisine",
+
                   fontSize: fontInput,
+                  maxLines: 2,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return "Cuisine is required";
+                      return "cuisine type is required";
                     }
                     return null;
                   }),
+              SizedBox(height: height * 0.03),
               _buildInputField(
-                  controller: tagController,
-                  label: "Health Tag",
-                  hint: "e.g. Vegan, Diabetic-friendly",
+                  controller: ingredientsController,
+                  label: "Disease",
+                  hint: "Enter tye of disease",
+
                   fontSize: fontInput,
+                  maxLines: 2,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return "Health tag is required";
+                      return "Disease type is required";
                     }
                     return null;
                   }),
               SizedBox(height: height * 0.035),
-
               SizedBox(
                 width: double.infinity,
                 height: buttonHeight,
@@ -209,35 +264,6 @@ class _FormmState extends State<Formm> {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildInputField({
-    required TextEditingController controller,
-    required String label,
-    required String hint,
-    int maxLines = 1,
-    required double fontSize,
-    String? Function(String?)? validator,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: TextFormField(
-        controller: controller,
-        maxLines: maxLines,
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: hint,
-          filled: true,
-          fillColor: Colors.green.shade50,
-          labelStyle: TextStyle(fontSize: fontSize),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-          focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.green.shade700, width: 2)),
-        ),
-        style: TextStyle(fontSize: fontSize),
-        validator: validator,
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Samosa extends StatefulWidget {
   const Samosa({super.key});
@@ -8,6 +9,34 @@ class Samosa extends StatefulWidget {
 }
 
 class _SamosaState extends State<Samosa> {
+
+
+  Future<void> uploadSamosaData() async {
+    await FirebaseFirestore.instance
+        .collection('foods41')
+        .doc('samosa')
+        .set({
+      'name': 'Samosa',
+      'image': 'assets2/images2/samosa.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '100 kcal',
+        'carbs': '12.5–17.5 g',
+        'protein': '1.5–2.5 g',
+        'fat': '5–7.5 g',
+        'fibre': '0.5–1.5 g',
+        'sugar': '1–3 g'
+      },
+
+      'impacts': [
+        "High in calories: Energy-dense, contributing to excess caloric intake.",
+        "Unhealthy fats: Deep frying can introduce trans fats, increasing fat storage.",
+        "Refined carbohydrates: Made with white flour, can spike blood glucose levels.",
+        "Nutrient-poor: Low micronutrient density, resulting in poor satiety."
+      ]
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

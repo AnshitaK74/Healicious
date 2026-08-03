@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:recepie_app/bottom.dart';
 import 'package:recepie_app/home.dart';
 import 'package:recepie_app/registration.dart';
 
@@ -24,7 +25,7 @@ class _splashState extends State<splash> {
         // User logged in → go to home screen
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const home()),
+          MaterialPageRoute(builder: (context) => const bottom()),
         );
       } else {
         // User not logged in → go to registration screen

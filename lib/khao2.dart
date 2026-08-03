@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class khaoNeowTod extends StatefulWidget {
   const khaoNeowTod({super.key});
@@ -8,7 +9,36 @@ class khaoNeowTod extends StatefulWidget {
 }
 
 class _khaoNeowTodState extends State<khaoNeowTod> {
-  final ScrollController _scrollController = ScrollController();
+  Future<void> uploadkhaoData() async {
+    await FirebaseFirestore.instance
+        .collection('food63')
+        .doc('khao neow tod')
+        .set({
+      'name': 'khao neow tod',
+      'image': 'assets20/images20/4.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '350-400 kcal',
+        'carbohydrates': '60-70 g',
+        'protein': '4-6 g',
+        'fibre': '1-2 g',
+        'fat': '15-18 g',
+
+
+      },
+
+      'impacts': [
+        "High Calorie Load: Sticky rice is calorie-dense, and frying adds extra fats, increasing total energy intake.",
+        "High Glycemic Index: Fried sticky rice leads to rapid blood sugar spikes followed by crashes, promoting fat storage.",
+        "Oil Absorption: The sticky texture absorbs more oil during frying, making it greasier than plain rice.",
+        "Low Nutritional Density: Lacks protein, fiber, or essential micronutrients, leading to overeating and low satiety.",
+        "Promotes Fat Gain: Regular intake of fried carbs contributes to visceral fat accumulation and metabolic slowdown."
+      ]
+    });
+  }
+
+    final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [
     "High Calorie Load: Sticky rice is calorie-dense, and frying adds extra fats, increasing total energy intake.",

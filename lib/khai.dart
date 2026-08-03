@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class khaiJiao extends StatefulWidget {
   const khaiJiao({super.key});
@@ -8,6 +9,35 @@ class khaiJiao extends StatefulWidget {
 }
 
 class _khaiJiaoState extends State<khaiJiao> {
+  Future<void> uploadkhaiData() async {
+    await FirebaseFirestore.instance
+        .collection('food64')
+        .doc('khai jiao')
+        .set({
+      'name': 'khai jiao',
+      'image': 'assets20/images20/4.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '250-300 kcal',
+        'carbohydrates': '5-8 g',
+        'protein': '12-15 g',
+        'fibre': '1-2 g',
+        'fat': '18-22 g',
+        "sodium":"600-800 mg"
+
+
+      },
+
+      'impacts': [
+    "High in Fats: Khai Jiao is often deep-fried in oil, adding unhealthy fats and extra calories.",
+    "High Sodium: Fish sauce and soy sauce used for seasoning can contribute to excessive sodium, raising blood pressure.",
+    "Lack of Fiber: The omelette lacks fiber, which is essential for satiety and digestion, leading to potential overeating.",
+    "Inflammation: Excessive oil and fried food can promote inflammation, especially in those with obesity.",
+    "Low Nutritional Balance: Although eggs are a good protein source, the absence of vegetables means it's not very nutrient-dense."
+    ]
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

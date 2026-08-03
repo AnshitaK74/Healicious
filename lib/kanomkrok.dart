@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class kanomkrok extends StatefulWidget {
   const kanomkrok({super.key});
@@ -8,6 +9,7 @@ class kanomkrok extends StatefulWidget {
 }
 
 class _kanomkrokState extends State<kanomkrok> {
+
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

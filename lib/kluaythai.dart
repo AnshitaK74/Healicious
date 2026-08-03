@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class kluayThai extends StatefulWidget {
   const kluayThai({super.key});
@@ -8,6 +9,36 @@ class kluayThai extends StatefulWidget {
 }
 
 class _kluayThaiState extends State<kluayThai> {
+
+  Future<void> uploadkluayData() async {
+    await FirebaseFirestore.instance
+        .collection('food61')
+        .doc('kluay tod')
+        .set({
+      'name': 'kluay tod',
+      'image': 'assets6/images6/old.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '90-120 kcal',
+        'carbohydrates':'20-25 g' ,
+        'protein': '1-2 g',
+        'fibre': '1-2 g',
+        'fat': '4-6 g',
+
+
+      },
+
+      'impacts': [
+      "High in unhealthy fats: Deep frying increases trans fats, which can promote inflammation and worsen PCOS symptoms.",
+      "High in sugar: Bananas are naturally high in sugar, and when fried, the sugar content increases, leading to blood sugar spikes.",
+      "High in calories: Fried bananas are calorie-dense and can lead to weight gain, which can worsen insulin resistance in women with PCOS.",
+      "Lack of fiber: Despite the natural fiber in bananas, frying reduces the fiber content, making it less beneficial for blood sugar control.",
+      "Increased insulin resistance: Regular consumption of fried foods like Kluay Tod can exacerbate insulin resistance, a key issue in PCOS."
+      ]
+    });
+
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

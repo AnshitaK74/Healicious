@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AcesulfameInfo1 extends StatefulWidget {
   const AcesulfameInfo1({super.key});
@@ -8,6 +9,32 @@ class AcesulfameInfo1 extends StatefulWidget {
 }
 
 class _AcesulfameInfo1State extends State<AcesulfameInfo1> {
+
+  Future<void> maazaData() async {
+    await FirebaseFirestore.instance
+        .collection('indiaK')
+        .doc('Acesulfame K')
+        .set({
+      'name': 'Acesulfame K',
+      'image': 'assets20/images20/sweet1.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '0 kcal',
+        "sugar": "0g",
+        "sodium":"0mg",
+        'Fat': '0 g'
+      },
+
+      'impacts': [
+        "May Alter Gut Microbiota: Acesulfame K has been shown to disrupt gut bacteria balance in some studies.",
+        "Insulin Secretion Interference: Its sweet taste may trigger insulin secretion without glucose, potentially affecting blood sugar regulation.",
+        "Long-Term Safety Debated: Though approved for use, some researchers raise concerns over long-term metabolic effects.",
+        "Often Combined with Other Sweeteners: When used with other artificial sweeteners, the potential impact on gut health may increase."
+
+      ]
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

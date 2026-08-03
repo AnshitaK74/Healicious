@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class khaopad extends StatefulWidget {
   const khaopad({super.key});
@@ -8,6 +9,36 @@ class khaopad extends StatefulWidget {
 }
 
 class _khaopadState extends State<khaopad> {
+  Future<void> uploadpadthaiData() async {
+    await FirebaseFirestore.instance
+        .collection('foods53')
+        .doc('khao pad')
+        .set({
+      'name': 'khao pad',
+      'image': 'assets6/images6/khao.jpg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '450-550 kcal',
+        'carbohydrates':'55-70 g' ,
+        'protein': '8-15 g',
+        'fibre': '2-4 g',
+        'fat': '15-22 g',
+
+
+      },
+
+      'impacts': [
+    "High glycemic index: White rice causes rapid spikes in blood sugar and insulin, worsening insulin resistance in PCOS.",
+    "Low in fiber: Increases hunger and contributes to weight gain and hormonal imbalance.",
+    "High in refined carbs: These can trigger fat storage and worsen symptoms like acne and irregular cycles.",
+    "Fried in oil: Adds unhealthy fats that can increase inflammation common in PCOS.",
+    "High in sodium: Soy/oyster sauces contribute to bloating and water retention.",
+    "Lacks essential micronutrients: Missing nutrients like magnesium and zinc that help regulate hormones and insulin.",
+    ]
+    });
+
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

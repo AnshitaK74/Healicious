@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ChaYen1 extends StatefulWidget {
   const ChaYen1({super.key});
@@ -8,6 +9,36 @@ class ChaYen1 extends StatefulWidget {
 }
 
 class _ChaYen1State extends State<ChaYen1> {
+  Future<void> uploadchagData() async {
+    await FirebaseFirestore.instance
+        .collection('food72')
+        .doc('cha yen')
+        .set({
+      'name': 'cha yen',
+      'image': 'assets20/images20/chayen.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '120-160 kcal',
+        'carbohydrates': '25-35 g',
+        'protein': '0-1 g',
+        'fibre': '0-1 g',
+        'fat': '3-5 g',
+
+
+
+      },
+
+      'impacts': [
+    "High in sugar: Cha Yen is made with a lot of sugar and condensed milk, which causes insulin spikes, worsening PCOS symptoms.",
+    "High in calories: Due to added sugar and condensed milk, it is calorie-dense, which can lead to weight gain.",
+    "May disrupt hormone balance: Excessive sugar intake can disrupt the hormonal balance, a key concern in PCOS management.",
+    "Increases insulin resistance: The sugar content in Cha Yen can worsen insulin resistance, a common issue in PCOS."
+    ]
+    });
+  }
+
+
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

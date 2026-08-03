@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AspartameInfo1 extends StatefulWidget {
   const AspartameInfo1({super.key});
@@ -8,6 +9,31 @@ class AspartameInfo1 extends StatefulWidget {
 }
 
 class _AspartameInfo1State extends State<AspartameInfo1> {
+
+  Future<void> aspartameData() async {
+    await FirebaseFirestore.instance
+        .collection('indiaaspartame')
+        .doc('aspartame')
+        .set({
+      'name': 'Aspartame',
+      'image': 'assets20/images20/sweet4.jpeg',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '4 kcal',
+        "sugar": "0g",
+        "sodium":"0mg",
+        'Fat': '0 g'
+      },
+
+      'impacts': [
+        "May Disrupt Gut Microbiota: Aspartame can negatively alter gut bacteria, potentially affecting insulin sensitivity.",
+        "Insulin Confusion: Sweet taste without calories may confuse the body’s insulin response, disrupting glucose metabolism.",
+        "Possible Increased Cravings: Artificial sweeteners like aspartame can lead to sugar cravings, contributing to poor dietary control.",
+        "Long-Term Glucose Tolerance Impact: Some studies suggest regular intake may impair glucose tolerance over time in susceptible individuals."
+      ]
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

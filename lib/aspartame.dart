@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 class aspartame extends StatefulWidget {
   const aspartame({super.key});
 
@@ -7,6 +8,30 @@ class aspartame extends StatefulWidget {
 }
 
 class _aspartameState extends State<aspartame> {
+  Future<void> aspartameData() async {
+    await FirebaseFirestore.instance
+        .collection('indiaaspartame')
+        .doc('aspartame')
+        .set({
+      'name': 'Aspartame',
+      'image': 'assets2/images2/aspar.webp',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '4 kcal',
+        "sugar": "0g",
+        "sodium":"0mg",
+        'Fat': '0 g'
+      },
+
+      'impacts': [
+        "High Fructose Load: Maaza contains a significant amount of added sugar, which rapidly increases blood sugar levels.",
+        "Hidden Sugars: Despite its fruity taste, it often contains refined sugars and concentrates that worsen glycemic control.",
+        "Increased Risk of Insulin Resistance: Regular consumption contributes to poor insulin sensitivity and higher diabetes risk.",
+        "No Fiber: Unlike whole mangoes, Maaza lacks fiber which is essential to slow down sugar absorption."
+      ]
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts=[

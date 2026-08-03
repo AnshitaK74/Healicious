@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Sangkaya extends StatefulWidget {
   const Sangkaya({super.key});
@@ -8,6 +9,34 @@ class Sangkaya extends StatefulWidget {
 }
 
 class _SangkayaState extends State<Sangkaya> {
+  Future<void> uploadsangData() async {
+    await FirebaseFirestore.instance
+        .collection('food71')
+        .doc('sangkaya')
+        .set({
+      'name': 'sangkaya',
+      'image': 'assets5/images5/ramune.webp',
+      'serving': 'per 1 piece',
+
+      'nutrients': {
+        'calories': '120-150 kcal',
+        'carbohydrates': '20-25 g',
+        'protein': '1-2 g',
+        'fibre': '1-2 g',
+        'fat': '7-10 g',
+
+
+
+      },
+
+      'impacts': [
+    "High in sugar: Sangkaya is made with coconut milk and sugar, which can cause insulin spikes, worsening PCOS symptoms.",
+    "High in calories: Due to the sugar and coconut milk, it is calorie-dense, which can contribute to weight gain, a common concern in PCOS.",
+    "May lead to hormonal imbalance: High-sugar desserts can disrupt hormonal balance, making it harder to manage PCOS symptoms.",
+    "Can worsen insulin resistance: Consuming sugary foods like Sangkaya frequently can worsen insulin resistance, a key issue in PCOS."
+    ]
+    });
+  }
   final ScrollController _scrollController = ScrollController();
 
   final List<String> impacts = [

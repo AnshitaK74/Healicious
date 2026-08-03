@@ -1,4 +1,8 @@
+import 'package:hive_flutter/hive_flutter.dart';
 
+import 'package:recepie_app/habits.dart';
+import 'package:recepie_app/mondaypcosjapan.dart';
+import 'model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -37,9 +41,18 @@ import 'package:recepie_app/home.dart';
 
 
 
+
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
-      Firebase.initializeApp(options: FirebaseOptions(apiKey: "AIzaSyCTr9w2-RGnfsp7ORsouxANIDaomQPjrYo", appId:"1:779589265062:android:a4d7d0dc9225083d51b667" , messagingSenderId:"779589265062" , projectId: "recepieapp-abc9b",));
+  await Hive.initFlutter();
+
+  // Register the generated adapter
+  Hive.registerAdapter(RecipeAdapter());
+
+  await Firebase.initializeApp(options: FirebaseOptions(apiKey: "AIzaSyCTr9w2-RGnfsp7ORsouxANIDaomQPjrYo", appId:"1:779589265062:android:a4d7d0dc9225083d51b667" , messagingSenderId:"779589265062" , projectId: "recepieapp-abc9b",));
+
+
+
   runApp(const MyApp());
 }
 
@@ -70,7 +83,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home:splash()
+      home:bottom()
     );
   }
 }
