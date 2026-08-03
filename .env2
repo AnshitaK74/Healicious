@@ -1,0 +1,10 @@
+import 'package:package:envied/envied.dart';
+
+part 'env.g.dart';
+
+@Envied(path: '.env', obfuscate: true)
+abstract class Env {
+  // This must match the exact variable name inside your .env file
+  @EnviedField(varName: 'GEMINI_KEY')
+  static const String geminiKey = _Env.geminiKey;
+}
