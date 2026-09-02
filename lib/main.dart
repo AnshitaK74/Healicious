@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:recepie_app/ai.dart';
 
 import 'package:recepie_app/habits.dart';
 import 'package:recepie_app/mondaypcosjapan.dart';

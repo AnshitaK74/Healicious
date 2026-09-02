@@ -21,8 +21,9 @@ class RecipeAdapter extends TypeAdapter<Recipe> {
       ingredients: fields[1] as String,
       steps: fields[2] as String,
       cuisine: fields[3] as String,
-      tag: fields[4] as String,
-      isSynced: fields[5] as bool,
+      disease: fields[4] as String,
+      tag: fields[5] as String,
+      isSynced: fields[6] as bool,
     );
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:recepie_app/account.dart';
+import 'package:recepie_app/ai.dart';
 import 'package:recepie_app/challenge.dart';
 import 'package:recepie_app/habits.dart';
 import 'package:recepie_app/home.dart';
@@ -17,7 +18,7 @@ class _bottomState extends State<bottom> {
 
   final List<Widget> numftabs = [
     home(),
-
+    AI(),
     Challenge(),
     AccountScreen(),
   ];
@@ -43,6 +44,7 @@ class _bottomState extends State<bottom> {
         items: const [
 
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'AI'),
 
           BottomNavigationBarItem(icon: Icon(Icons.category), label: 'Challenges'),
           BottomNavigationBarItem(icon: Icon(Icons.account_box), label: 'Account'),

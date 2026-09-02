@@ -17,9 +17,12 @@ class Recipe extends HiveObject {
   String cuisine;
 
   @HiveField(4)
-  String tag;
+  String disease;
 
   @HiveField(5)
+  String tag;
+
+  @HiveField(6)
   bool isSynced; // true if already sent to Firestore
 
   Recipe({
@@ -27,6 +30,9 @@ class Recipe extends HiveObject {
     required this.ingredients,
     required this.steps,
     required this.cuisine,
+    required this.disease,
+
+
     required this.tag,
     this.isSynced = false,
   });

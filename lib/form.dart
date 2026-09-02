@@ -19,6 +19,7 @@ class _FormmState extends State<Formm> {
   final TextEditingController stepsController = TextEditingController();
   final TextEditingController cuisineController = TextEditingController();
   final TextEditingController tagController = TextEditingController();
+  final TextEditingController diseaseController = TextEditingController();
 
   void _submit() async {
     if (_formKey.currentState!.validate()) {
@@ -30,6 +31,7 @@ class _FormmState extends State<Formm> {
           ingredients: ingredientsController.text,
           steps: stepsController.text,
           cuisine: cuisineController.text,
+          disease: diseaseController.text,
           tag: tagController.text,
         );
 
@@ -42,6 +44,7 @@ class _FormmState extends State<Formm> {
           'steps': stepsController.text,
           'cuisine': cuisineController.text,
           'tag': tagController.text,
+          'disease': diseaseController.text,
           'timestamp': FieldValue.serverTimestamp(),
         });
 
@@ -58,6 +61,7 @@ class _FormmState extends State<Formm> {
         ingredientsController.clear();
         stepsController.clear();
         cuisineController.clear();
+        diseaseController.clear();
         tagController.clear();
       } on FirebaseException catch (e) {
         String message = 'Submission failed';
@@ -182,7 +186,7 @@ class _FormmState extends State<Formm> {
               SizedBox(height: height * 0.03),
 
               _buildInputField(
-                  controller: ingredientsController,
+                  controller: stepsController,
                   label: "steps",
                   hint: "Enter steps",
 
@@ -196,7 +200,7 @@ class _FormmState extends State<Formm> {
                   }),
               SizedBox(height: height * 0.03),
               _buildInputField(
-                  controller: ingredientsController,
+                  controller: cuisineController,
                   label: "cuisine tag",
                   hint: "Enter tye of cuisine",
 
@@ -210,8 +214,8 @@ class _FormmState extends State<Formm> {
                   }),
               SizedBox(height: height * 0.03),
               _buildInputField(
-                  controller: ingredientsController,
-                  label: "Disease",
+                  controller: diseaseController,
+                  label: "disease",
                   hint: "Enter tye of disease",
 
                   fontSize: fontInput,

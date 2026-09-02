@@ -342,7 +342,7 @@ class _thaidiabetes1111State extends State<thaidiabetes1111> {
                             onTap: () {
                               final route = item['route'];
 
-                              if (route == 'Iced Tea') {
+                              if (route == 'Ice Tea') {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(

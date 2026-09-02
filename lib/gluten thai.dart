@@ -319,7 +319,7 @@ class _glutenthaiState extends State<glutenthai> {
                                   MaterialPageRoute(
                                       builder: (_) => padkrapao()),
                                 );
-                              } else if (route == 'Pancake') {
+                              } else if (route == 'PanCake') {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(

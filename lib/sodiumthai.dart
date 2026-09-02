@@ -362,7 +362,7 @@ class _sodiumthaiState extends State<sodiumthai> {
                                   MaterialPageRoute(
                                   builder: (_) => NamPla()),
                                 );
-                              } else if (route == 'TSai Krok Isan') {
+                              } else if (route == 'sai') {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
