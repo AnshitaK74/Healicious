@@ -17,6 +17,7 @@ Features
 
 App Demo Video
 
- ([VIDEO] (https://drive.google.com/file/d/1RzAWGj4Flkn9i40aXnzRHmVk3tkj8aCu/view?usp=share_link))
+[video] (https://drive.google.com/file/d/1SkgDT1BhrH-YS4FeW2stzlDqiEh9nn7g/view?usp=share_link)
+
 
 👉 [Download Healicious APK] https://drive.google.com/file/d/1CA1fCJpDtUTw8EbLeK--P2kSawQ9ue84/view?usp=sharing
